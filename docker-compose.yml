@@ -1,0 +1,58 @@
+# Ortak (base) tanım. Dev/prod override dosyalarıyla kullanılır:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Docker yolunda veri PostgreSQL + pgvector'da; yerel `./run.sh` (DATABASE_URL'siz) SQLite kullanır.
+# `web` (Next.js) yalnızca "web" profili etkinken çalışır (prod). Dev'de web yerelde `npm run dev`.
+services:
+  api:
+    build:
+      context: .
+      args:
+        WITH_LLM: ${WITH_LLM:-0}
+    image: ik-ai:latest
+    environment:
+      DATABASE_URL: postgresql://ikai:ikai@db:5432/ikai
+      IKAI_SECRET: ${IKAI_SECRET:-dev-secret-degistir}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      IKAI_LLM_MODEL: ${IKAI_LLM_MODEL:-claude-opus-4-8}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ikai
+      POSTGRES_PASSWORD: ikai
+      POSTGRES_DB: ikai
+    volumes:
+      - ikai-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ikai -d ikai"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Next.js frontend (kanonik UI). BACKEND_URL build sırasında /api proxy'sine gömülür.
+  web:
+    profiles: ["web"]
+    build:
+      context: ./web
+      args:
+        BACKEND_URL: http://api:8000
+    image: ik-ai-web:latest
+    depends_on:
+      - api
+
+volumes:
+  ikai-pg:

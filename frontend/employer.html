@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İK-AI — İşveren Paneli</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🔥</span> İK-AI <span class="panel-tag">İşveren</span></div>
+    <label class="actor-pick"><span>İlan</span>
+      <select id="jobSelect"></select>
+    </label>
+    <nav class="tabs">
+      <button data-tab="discover" class="active">Aday Keşfet</button>
+      <button data-tab="jobs">İlanlar</button>
+      <button data-tab="pipeline">Pipeline</button>
+    </nav>
+    <div class="authbar" id="authbar"></div>
+  </header>
+
+  <main class="panel-main">
+    <section id="discover" class="view active">
+      <div id="candList" class="review-list"></div>
+    </section>
+
+    <section id="jobs" class="view">
+      <div class="panel-grid">
+        <div>
+          <h3 class="view-title" style="text-align:left">İlanlarım</h3>
+          <div id="jobList" class="job-list"></div>
+        </div>
+        <div>
+          <h3 class="view-title" style="text-align:left">Yeni ilan</h3>
+          <form id="jobForm" class="form card-form">
+            <div class="field"><label>Pozisyon</label><input id="j_title" placeholder="Senior Backend Developer" /></div>
+            <div class="row2">
+              <div class="field"><label>Maaş min (zorunlu)</label><input id="j_smin" type="number" placeholder="110000" /></div>
+              <div class="field"><label>Maaş max (zorunlu)</label><input id="j_smax" type="number" placeholder="145000" /></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label>Kıdem</label>
+                <select id="j_sen"><option>junior</option><option selected>mid</option><option>senior</option><option>lead</option><option>principal</option></select></div>
+              <div class="field"><label>Çalışma</label>
+                <select id="j_mode"><option value="hybrid">hibrit</option><option value="remote">uzaktan</option><option value="office">ofis</option></select></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label>Şehir</label><input id="j_city" value="İstanbul" /></div>
+              <div class="field"><label>Min. yıl</label><input id="j_years" type="number" value="3" /></div>
+            </div>
+            <div class="field"><label>Zorunlu yetenekler (virgülle)</label><input id="j_must" placeholder="Python, FastAPI, PostgreSQL" /></div>
+            <div class="field"><label>Tercih edilen yetenekler</label><input id="j_nice" placeholder="Redis, Kubernetes" /></div>
+            <div class="field"><label>Açıklama</label><input id="j_desc" placeholder="Kısa açıklama" /></div>
+            <button class="btn-primary" type="submit">İlanı yayınla</button>
+            <p class="err" id="jobErr"></p>
+            <p class="ok" id="jobOk"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="view">
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <div id="matchModal" class="modal" hidden>
+    <div class="match-card">
+      <div class="match-spark">🎉</div><h2>Eşleştiniz!</h2>
+      <p id="matchSubtitle"></p>
+      <div class="modal-actions"><button id="matchKeep" class="btn-primary">Devam</button></div>
+    </div>
+  </div>
+
+  <script src="/auth.js"></script>
+  <script src="/employer.js"></script>
+</body>
+</html>

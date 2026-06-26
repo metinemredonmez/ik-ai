@@ -1,0 +1,13 @@
+# DEV override: kaynak bind-mount + uvicorn --reload (anında yeniden yükleme).
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Tarayıcı: http://localhost:8137
+services:
+  api:
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      IKAI_SECRET: dev-secret
+    volumes:
+      - ./backend:/app/backend     # kod değişince otomatik reload
+      - ./frontend:/app/frontend
+    ports:
+      - "8137:8000"                # 8000 Docker Desktop'ta dolu olduğu için 8137

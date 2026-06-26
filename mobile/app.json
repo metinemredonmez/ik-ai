@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "İK-AI",
+    "slug": "ik-ai-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "ikai",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0B0F19"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ikai.mobile"
+    },
+    "android": {
+      "package": "com.ikai.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0F19"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

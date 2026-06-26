@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>İK-AI — Eşleş, görüş, işe başla</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🔥</span> İK-AI</div>
+
+    <div class="role-switch" id="roleSwitch">
+      <button data-role="candidate" class="active">İş Arayan</button>
+      <button data-role="employer">İşveren</button>
+    </div>
+
+    <label class="actor-pick">
+      <span id="actorLabel">Aday</span>
+      <select id="actorSelect"></select>
+    </label>
+
+    <nav class="tabs">
+      <button data-tab="discover" class="active">Keşfet</button>
+      <button data-tab="matches">Eşleşmeler <span class="badge" id="matchBadge">0</span></button>
+    </nav>
+
+    <div class="cand-controls" id="candControls" hidden>
+      <button class="mini" id="cvBtn">📄 CV'den profil</button>
+      <select id="statusSel" title="İş arama durumu">
+        <option value="active">Aktif arıyor</option>
+        <option value="open">Tekliflere açık</option>
+        <option value="passive">Pasif</option>
+        <option value="not_looking">Aramıyor</option>
+      </select>
+    </div>
+    <div class="authbar" id="authbar"></div>
+  </header>
+
+  <main>
+    <section id="discover" class="view active">
+      <div id="cardStack" class="card-stack"></div>
+      <div class="actions" id="actions">
+        <button class="act act-nope"  title="Geç (←)">✕</button>
+        <button class="act act-info"  title="Neden eşleştim?">ℹ︎</button>
+        <button class="act act-super" title="Süper beğeni (↑)">★</button>
+        <button class="act act-like"  title="Beğen (→)">♥</button>
+      </div>
+      <p class="hint">Sürükle ya da düğmeleri kullan · ← geç · → beğen · ↑ süper</p>
+    </section>
+
+    <section id="matches" class="view">
+      <h2 class="view-title">Eşleşmelerin</h2>
+      <div id="matchList" class="match-list"></div>
+    </section>
+  </main>
+
+  <!-- It's a Match -->
+  <div id="matchModal" class="modal" hidden>
+    <div class="match-card">
+      <div class="match-spark">🎉</div>
+      <h2>Eşleştiniz!</h2>
+      <div class="match-faces" id="matchFaces"></div>
+      <p id="matchSubtitle"></p>
+      <div class="modal-actions">
+        <button id="matchChat" class="btn-primary">Sohbeti başlat</button>
+        <button id="matchKeep" class="btn-ghost">Keşfetmeye devam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sohbet -->
+  <div id="chatModal" class="modal" hidden>
+    <div class="chat-card">
+      <div class="chat-head">
+        <div id="chatTitle"></div>
+        <button id="chatClose" class="x">✕</button>
+      </div>
+      <div id="chatBody" class="chat-body"></div>
+      <form id="chatForm" class="chat-input">
+        <input id="chatText" placeholder="Mesaj yaz…" autocomplete="off" />
+        <button class="btn-primary">Gönder</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CV → profil -->
+  <div id="cvModal" class="modal" hidden>
+    <div class="chat-card" style="height:auto; max-height:86vh">
+      <div class="chat-head"><div>📄 CV'den profil çıkar</div><button id="cvClose" class="x">✕</button></div>
+      <div class="cv-body">
+        <textarea id="cvText" class="cv-text" placeholder="CV metnini buraya yapıştır… (LLM anahtarı varsa Claude, yoksa kurallı ayrıştırma kullanılır)"></textarea>
+        <button id="cvParse" class="btn-primary">Çıkar ve profile uygula</button>
+        <div id="cvResult" class="cv-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/auth.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

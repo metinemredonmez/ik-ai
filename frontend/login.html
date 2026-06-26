@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İK-AI — Giriş</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="auth-screen">
+    <div class="auth-box">
+      <div class="brand" style="justify-content:center"><span class="logo">🔥</span> İK-AI</div>
+      <p class="auth-tag">Eşleş, görüş, işe başla.</p>
+
+      <div class="role-switch" id="modeSwitch" style="width:100%">
+        <button data-mode="login" class="active" style="flex:1">Giriş</button>
+        <button data-mode="register" style="flex:1">Kayıt</button>
+      </div>
+
+      <form id="authForm" class="form">
+        <div class="field reg-only" hidden>
+          <label>Ad</label><input id="name" placeholder="Ad Soyad / Şirket" />
+        </div>
+        <div class="field reg-only" hidden>
+          <label>Rol</label>
+          <select id="role"><option value="candidate">İş arayan</option><option value="employer">İşveren</option></select>
+        </div>
+        <div class="field"><label>E-posta</label><input id="email" type="email" placeholder="ornek@demo.com" /></div>
+        <div class="field"><label>Parola</label><input id="password" type="password" placeholder="••••••" /></div>
+        <button class="btn-primary" id="submitBtn" type="submit">Giriş yap</button>
+        <p class="err" id="err"></p>
+      </form>
+
+      <div class="demo-logins">
+        <div class="demo-title">Hızlı demo girişi (parola: demo1234)</div>
+        <button data-email="emre@demo.com" class="btn-ghost">🧑‍💻 Aday — Emre</button>
+        <button data-email="recruiter@trendyol.com" class="btn-ghost">🛒 İşveren — Trendyol</button>
+        <button data-email="admin@ikai.com" class="btn-ghost">🛡️ Admin</button>
+        <a href="/" class="demo-skip">veya girişsiz demo →</a>
+      </div>
+    </div>
+  </div>
+  <script src="/auth.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

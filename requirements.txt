@@ -1,0 +1,16 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+psycopg[binary]>=3.1     # PostgreSQL (DATABASE_URL set ise). SQLite yolunda import edilmez.
+redis>=5                 # İsteğe bağlı (REDIS_URL set ise): rate-limit / önbellek / pub-sub.
+
+# İsteğe bağlı: CV → profil çıkarımında gerçek LLM (Claude) kullanmak için.
+# Kurulmazsa veya ANTHROPIC_API_KEY tanımlı değilse sistem otomatik olarak
+# kural tabanlı (heuristic) ayrıştırmaya düşer — uygulama yine çalışır.
+# anthropic>=0.40
+
+# İK copilot — taşınabilir, sağlayıcıdan bağımsız çekirdek (BotShield ile ortak paket).
+# Kardeş repo varsa run.sh otomatik kurar; ya da elle:
+#   pip install ../botshiled-ai/packages/copilot-core               # OpenAI-uyumlu + offline
+#   pip install "../botshiled-ai/packages/copilot-core[anthropic]"  # + Claude
+# Alternatif: copilot_core/ klasörünü vendor'la (tek sert bağımlılığı httpx).
+# copilot-core>=0.3

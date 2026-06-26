@@ -1,0 +1,16 @@
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.db
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+.DS_Store
+mobile/
+node_modules/
+**/node_modules/
+.claude/
+README.md

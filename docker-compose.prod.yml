@@ -1,0 +1,21 @@
+# PROD override: built imajlar, otomatik yeniden başlatma, gizli anahtar zorunlu.
+#   IKAI_SECRET=... docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile web up -d --build
+# Giriş noktası = web (Next.js); api ve db iç ağda. web, /api/*'i api'ye proxy'ler.
+services:
+  api:
+    restart: unless-stopped
+    environment:
+      IKAI_SECRET: ${IKAI_SECRET:?Uretimde IKAI_SECRET zorunludur}
+    ports:
+      - "${API_PORT:-8138}:8000"   # YEREL inceleme için Swagger (/docs). Gerçek üretimde kaldır.
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  web:
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8137}:3000"      # tek dış giriş; 8137 doluysa PORT=... ver
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
